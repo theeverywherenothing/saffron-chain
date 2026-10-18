@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "@fontsource/bodoni-moda/400.css";
+@import "@fontsource/bodoni-moda/500.css";
+@import "@fontsource/bodoni-moda/700.css";
+@import "@fontsource/bodoni-moda/400-italic.css";
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
+
+/*
+  SaffronChain tokens.
+  burgundy  — Kashmiri saffron identity, primary surfaces and actions
+  saffron   — highlights, active state, important events
+  stigma    — the threads and the moving packet only; never decorative fills
+  ivory     — editorial (light) sections
+  graphite  — technical scenes: ledger, database, architecture
+*/
+@theme {
+  --color-burgundy-950: #2a0810;
+  --color-burgundy-900: #3d0c17;
+  --color-burgundy-800: #5a1220;
+  --color-burgundy-700: #74192b;
+  --color-burgundy-600: #8f2538;
+  --color-burgundy-200: #e6c3c8;
+  --color-burgundy-100: #f3e0e2;
+
+  --color-saffron-600: #c47f1c;
+  --color-saffron-500: #e9a23b;
+  --color-saffron-400: #f0b860;
+  --color-saffron-200: #f8deb0;
+  --color-saffron-100: #fcefd6;
+
+  --color-stigma-600: #94111a;
+  --color-stigma-500: #b5161e;
+  --color-stigma-400: #d4323a;
+
+  --color-ivory-50: #fbf7ef;
+  --color-ivory-100: #f6efe2;
+  --color-ivory-200: #ece1cc;
+  --color-ivory-300: #ddcdb0;
+
+  --color-graphite-950: #121316;
+  --color-graphite-900: #1c1d21;
+  --color-graphite-800: #26282d;
+  --color-graphite-700: #34363d;
+  --color-graphite-600: #4a4d56;
+  --color-graphite-400: #8a8d96;
+  --color-graphite-300: #b4b6bd;
+  --color-graphite-200: #d6d7db;
+
+  /* Crocus sativus petals — used only in illustrations of the flower. */
+  --color-crocus-700: #4f3470;
+  --color-crocus-500: #7d5aa6;
+  --color-crocus-300: #b39bd1;
+
+  --color-leaf-600: #3f6b45;
+  --color-leaf-500: #4f8456;
+  --color-leaf-100: #e1eddf;
+
+  --font-display: "Bodoni Moda", "Bodoni 72", Didot, serif;
+  --font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-thread: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-ivory-100 text-graphite-900 font-sans;
+    font-feature-settings: "ss01", "tnum" 0;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-saffron-500);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--color-saffron-200);
+    color: var(--color-burgundy-900);
+  }
+}
+
+@layer components {
+  /* Khatamband: the geometric wooden-lattice ceiling of Kashmiri houses, used as structural grid. */
+  .khatamband {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23E9A23B' stroke-opacity='.09' stroke-width='1'%3E%3Cpath d='M28 0 L56 28 L28 56 L0 28 Z'/%3E%3Cpath d='M28 14 L42 28 L28 42 L14 28 Z'/%3E%3Cpath d='M0 0 L14 14 M56 0 L42 14 M0 56 L14 42 M56 56 L42 42'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .khatamband-ink {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%235A1220' stroke-opacity='.07' stroke-width='1'%3E%3Cpath d='M28 0 L56 28 L28 56 L0 28 Z'/%3E%3Cpath d='M28 14 L42 28 L28 42 L14 28 Z'/%3E%3Cpath d='M0 0 L14 14 M56 0 L42 14 M0 56 L14 42 M56 56 L42 42'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

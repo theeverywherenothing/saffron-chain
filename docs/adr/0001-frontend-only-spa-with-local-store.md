@@ -1,0 +1,3 @@
+# Frontend-only SPA with a single persisted store
+
+The demo is one Vite + React SPA with hash routing: a landing page at `/` and a persona-based workspace at `#/app`. All state (seed data, the SC-DEMO-001 batch, the ledger and marketplace orders) lives in one Zustand store saved to localStorage, with a global "Reset demo" that restores the seed. We chose this over a Next.js app with an API so the demo runs from any static host or straight off disk on a presentation laptop. It also means the landing's interactive simulation and the workspace dashboards stay consistent by construction. It is not a security boundary: personas replace auth and nothing is enforced server-side, unlike the final platform.

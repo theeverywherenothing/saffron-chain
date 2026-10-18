@@ -1,0 +1,3 @@
+# Real hash chain, simulated network
+
+Anchored events go into an in-browser hash chain: each block stores SHA-256(previous hash + canonical event payload), computed by a small synchronous SHA-256 in the browser (output identical to Web Crypto; synchronous so store actions and the seeded ledger stay deterministic). This lets the demo show tamper-evidence for real (editing a past event invalidates every block after it) instead of animating fake hashes. Everything is labelled "simulated" because there are no peers, no consensus and no confirmation latency. The chain shows that records were not altered, not that the saffron is genuine.
